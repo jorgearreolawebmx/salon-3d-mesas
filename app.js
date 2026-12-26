@@ -312,7 +312,7 @@ function libre(x, z, margen, sillas) {
   const e = sillas ? .42 : 0;
   return !MESAS.some(m => Math.abs(x - m.x) < HX + e + margen && Math.abs(z - m.z) < HZ + e + margen);
 }
-const pasa = []; for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) pasa.push(libre(X0 + i * .5, Z0 + j * .5, .2, true));
+const pasa = []; for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) pasa.push(libre(X0 + i * .5, Z0 + j * .5, .12, true));
 function ruta(desde, m) {
   const idx = (x, z) => Math.round((z - Z0) / .5) * NX + Math.round((x - X0) / .5);
   const cerca = p => { let b = -1, d = 1e9; pasa.forEach((ok, k) => { if (!ok) return; const e = Math.hypot(X0 + k % NX * .5 - p.x, Z0 + (k / NX | 0) * .5 - p.z); if (e < d) { d = e; b = k; } }); return b; };
@@ -322,7 +322,7 @@ function ruta(desde, m) {
     let k = -1; for (const a of abiertos) if (k < 0 || costo[a] < costo[k]) k = a;
     abiertos.delete(k);
     const x = k % NX, z = k / NX | 0, wx = X0 + x * .5, wz = Z0 + z * .5;
-    if (Math.abs(wx - m.x) < 1.9 && Math.abs(wz - m.z) < 1.9) { fin = k; break; }
+    if (Math.abs(wx - m.x) < 2.2 && Math.abs(wz - m.z) < 2.2) { fin = k; break; }
     for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) {
       const i = x + a, j = z + b, q = j * NX + i;
       if ((!a && !b) || i < 0 || j < 0 || i >= NX || j >= NZ || !pasa[q] || !pasa[z * NX + i] || !pasa[j * NX + x]) continue;
