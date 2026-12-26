@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plano de mesas en 3D | Invita Xalapa</title>
+<meta name="description" content="Prueba de asignación de mesas sobre un salón en 3D.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FAF6F2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%235E1A4E'/><rect x='10' y='10' width='12' height='12' rx='2' fill='%23F8DCE6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=1">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<canvas id="lienzo" aria-label="Salón en 3D con mesas numeradas"></canvas>
+
+<header id="buscador">
+  <h1>Encuentra tu mesa</h1>
+  <label class="oculto" for="buscar">Nombre del invitado</label>
+  <input id="buscar" type="search" placeholder="Escribe tu nombre" autocomplete="off">
+  <ul id="resultados" hidden></ul>
+</header>
+
+<nav id="modos" aria-label="Forma de ver el salón">
+  <button id="m-aerea" aria-pressed="true">Desde arriba</button>
+  <button id="m-pie" aria-pressed="false">Caminar</button>
+</nav>
+<p id="ayuda" role="status"></p>
+<div id="palanca" hidden aria-hidden="true"><i></i></div>
+
+<section id="panel" hidden aria-labelledby="p-titulo">
+  <div class="cab"><h2 id="p-titulo" tabindex="-1"></h2><button id="p-cerrar" aria-label="Cerrar">&times;</button></div>
+  <p id="p-cuenta"></p>
+  <p id="p-lugar" hidden></p>
+  <button id="p-ir" class="principal">Llévame a esta mesa</button>
+  <form id="p-form">
+    <label for="p-nombre">Agregar invitado</label>
+    <div><input id="p-nombre" maxlength="60" autocomplete="off" placeholder="Nombre y apellido"><button>Agregar</button></div>
+    <p id="p-aviso" role="status"></p>
+  </form>
+  <ol id="p-lista"></ol>
+  <div class="pie"><button id="p-enlace">Copiar enlace de la mesa</button><button id="p-reset">Restaurar ejemplo</button></div>
+</section>
+<noscript>Esta página necesita JavaScript para mostrar el salón.</noscript>
+<p id="error" hidden>Este navegador no pudo abrir el salón en 3D. Prueba con Chrome o Safari actualizado.</p>
+<script type="module">
+import('./app.js?v=1').catch(e=>{console.error(e);document.getElementById('error').hidden=false});
+</script>
+</body>
+</html>
