@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from './lib/OrbitControls.js';
 import { mergeGeometries } from './lib/BufferGeometryUtils.js';
-import { MESAS, LUGARES, ENTRADA, invitadosDeEjemplo } from './salon.js?v=2';
+import { MESAS, LUGARES, ENTRADA, invitadosDeEjemplo } from './salon.js?v=4';
 
 const $ = id => document.getElementById(id);
 const TACTIL = matchMedia('(pointer:coarse)').matches;
@@ -108,7 +108,7 @@ muro(15, 3.2, -13.6, 3.8, O, '#f3f0ec');
 muro(22.6, 3.2, -2.3, 11.3, S, '#f3f0ec');
 muro(10.8, 6, 12.3, -10.4, E, '#f4f2ee');
 muro(5.7, 3, 12.3, -2.15, E, '#e9e1d8'); muro(5.7, .7, 12.28, -2.15, E, '#17505a', 3);
-muro(10, 3.2, 14, 11.3, S, '#f3f0ec', -.3); muro(10.6, 3.2, 19, 6, E, '#f3f0ec', -.3); muro(6.7, 3.2, 15.65, .7, 0, '#f3f0ec', -.3);
+muro(4.4, 3.2, 11.2, 11.3, S, '#f3f0ec', -.3); muro(4.7, 3.2, 19, 3.05, E, '#f3f0ec', -.3); muro(4.3, 3.2, 17.48, 6.92, -Math.PI * .75, '#f3f0ec', -.3); muro(6.7, 3.2, 15.65, .7, 0, '#f3f0ec', -.3);
 muro(2, 3.4, -4.4, -14.8, O, '#a88b62');
 const mural = textura(512, 220, (g, w, h) => {
   g.fillStyle = '#176870'; g.fillRect(0, 0, w, h);
@@ -137,6 +137,8 @@ toldo.position.set(-7.8, 5.2, -8.75); escena.add(toldo);
 const AZUL = '#3d4c5e', NEGRO = '#25252a', ORO = '#b8934f';
 const COLUMNAS = [[-4.1, -3.2], [-3.9, -9.6], [-3.4, -13.8], [9.3, -6.4], [9.6, -14], [7.6, 9], [-5.4, 9.7], [-12.4, .9], [-12.5, 9.4], [-10.9, -3.4]];
 // desde arriba las columnas se ven recortadas para no tapar mesas
+// jardineras del bar: orilla del lounge, junto al mural y esquina del árbol seco [x, z, ancho, largo]
+const JARDIN = [[-4.95, -8.75, .95, 8.9], [-9.2, -13.45, 3.6, .6], [-12.65, -1.7, 1.7, 3.4]];
 const columnas = malla([...COLUMNAS.map(([x, z]) => cil(.2, .2, 5.6, x, 2.8, z, AZUL)), caja(1.7, 5.6, 1.7, 9.6, 2.8, -.3, '#17505a')], false);
 malla([
   caja(.08, 2.3, 1.1, 12.25, 1.15, -11.4, '#7e5431'), caja(.08, 2.3, 1.1, 12.25, 1.15, -7.8, '#7e5431'),
@@ -155,10 +157,8 @@ malla([
   // panel de fotos y libreros
   caja(2.6, 2.5, .1, 1.5, 1.25, 10.9, '#2b2320'),
   ...[-2, 5].flatMap(x => [caja(1.1, 2.3, .4, x, 1.15, 10.95, '#f7f4ef'), ...[.5, 1, 1.5, 2].map(y => caja(.95, .3, .1, x, y, 10.73, '#d9cdbf'))]),
-  // arco de entrada, en diagonal hacia la pista
-  ...[-1, 1].map(d => caja(.3, 2.9, .3, 12 + d * 1.2, 1.15, 7 - d * 1.2, '#2d6a53')), pinta(new THREE.BoxGeometry(3.7, .3, .3).rotateY(Math.PI / 4).translate(12, 2.6, 7), '#2d6a53'),
   // jardineras
-  caja(10.6, .3, .8, -8.1, .1, 10.8, '#6d5140'), caja(.7, .25, 8, -13.2, .1, 4.6, '#6d5140'), caja(1, .25, 2.4, -5, -.2, -7.2, '#5b4336'),
+  caja(10.6, .3, .8, -8.1, .1, 10.8, '#6d5140'), caja(.7, .25, 8, -13.2, .1, 4.6, '#6d5140'), ...JARDIN.flatMap(([x, z, a, l]) => [caja(a, .22, l, x, -.2 + (x < -12 ? .3 : 0), z, '#8b7a6b'), caja(a - .16, .06, l - .16, x, -.07 + (x < -12 ? .3 : 0), z, '#3f2f27')]),
 ]);
 // pista
 const pista = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 7.6).rotateX(-Math.PI / 2), mat('#ece0d2'));
@@ -221,13 +221,47 @@ repetidos(mergeGeometries([cil(.17, .17, .012, 0, 0, 0, '#7d5f3c'), cil(.11, .06
 // nube de flores sobre la pista, arcos y panel
 for (let i = 0; i < 9; i++) ramo(1.5 + (i % 3) * 1.3, 4.6, -7.4 + (i / 3 | 0) * 1.3, .75, 62);
 for (let i = 0; i < 90; i++) flores.push({ x: 1 + azar() * 3.6, y: 3.5 + azar() * .8, z: -7.9 + azar() * 3.6, s: .06, c: '#f3c6d8' });
-for (let i = 0; i <= 8; i++) { ramo(10.8, i * .32, 8.2, .3, 16); ramo(13.2, i * .32, 5.8, .3, 16); ramo(10.8 + i * .3, 2.7, 8.2 - i * .3, .32, 18); }
+/* ---------- Túnel de entrada: carpa de tela verde, arcos de flores y candelabro ----------
+   Se arma derecho (x = lado, s = distancia hacia la calle) y se gira 45° para apuntar a la pista. */
+const TUNEL = { x: 12, z: 7, largo: 4.3, medio: 1.5 }, R = Math.SQRT1_2;
+const enTunel = (lado, s) => [TUNEL.x + (s + lado) * R, TUNEL.z + (s - lado) * R];
+const tela = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, emissive: '#0c5a45', emissiveIntensity: .55 });
+{
+  const lona = (ancho, alto, nx, ny, forma, color) => {
+    const g = new THREE.PlaneGeometry(ancho, alto, nx, ny), p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, ...forma(p.getX(i), p.getY(i)));
+    g.computeVertexNormals(); return pinta(g, color);
+  };
+  const { largo, medio } = TUNEL, techo = x => 2.62 + .38 * (1 - Math.abs(x) / medio), partes = [];
+  for (let k = 0; k < 3; k++) partes.push(lona(medio * 2, largo / 3, 12, 6, (x, y) => [x, techo(x) - .1 * Math.cos(y / (largo / 3) * Math.PI), largo * (k + .5) / 3 + y], k % 2 ? '#2a8f72' : '#35a384'));
+  for (const l of [-1, 1]) {
+    partes.push(lona(largo, 2.95, 90, 6, (x, y) => [l * (medio + Math.sin(x * 17) * .05 * (1.3 - y / 3)), y + 1.17, x + largo / 2], '#23785f'));
+    for (const s of [0, largo]) partes.push(cil(.13, .27, 2.9, l * medio, 1.15, s, '#1f6b55', 9)); // tela recogida en los postes
+  }
+  for (const s of [-.02, largo + .02]) partes.push(lona(medio * 2 + .2, .5, 24, 1, (x, y) => [x, techo(x) - .1 + y * (1 + .2 * Math.cos(x * 9)), s], '#1f6b55'));
+  const cristal = '#eef4f1', c = largo * .42;
+  const candelabro = [cil(.012, .012, .5, 0, 2.7, c, '#26242a', 5), cil(.03, .06, .5, 0, 2.3, c, cristal, 8), pinta(new THREE.SphereGeometry(.09, 10, 8).translate(0, 2.05, c), cristal)];
+  for (let i = 0; i < 8; i++) {
+    const a = i * Math.PI / 4, x = Math.sin(a) * .42, z = c + Math.cos(a) * .42;
+    candelabro.push(pinta(new THREE.TorusGeometry(.21, .013, 5, 10, Math.PI).rotateZ(Math.PI).translate(.21, 2.24, 0).rotateY(a - Math.PI / 2).translate(0, 0, c), cristal),
+      cil(.05, .02, .04, x, 2.26, z, cristal, 8), cil(.014, .014, .13, x, 2.34, z, '#fffaf0', 6), pinta(new THREE.SphereGeometry(.024, 6, 5).scale(1, 1.8, 1).translate(x, 2.44, z), '#ffcf6b'),
+      cil(.004, .014, .16, x, 2.12, z, cristal, 5), cil(.004, .012, .12, x * .5, 1.98, c + (z - c) * .5, cristal, 5));
+  }
+  for (const [p, m] of [[partes, tela], [candelabro, new THREE.MeshLambertMaterial({ vertexColors: true, emissive: '#8d9691', emissiveIntensity: .5 })]]) {
+    const o = new THREE.Mesh(mergeGeometries(p), m);
+    o.position.set(TUNEL.x, 0, TUNEL.z); o.rotation.y = Math.PI / 4; o.castShadow = p === partes; escena.add(o);
+  }
+  for (const [s, n] of [[-.1, 22], [largo * .55, 12], [largo + .1, 22]]) {
+    for (let i = 0; i <= 8; i++) for (const l of [-1, 1]) if (n > 12 || i > 5) { const [x, z] = enTunel(l * (medio - .16), s); ramo(x, i * .29 - .1, z, .27, n); }
+    for (let i = -4; i <= 4; i++) { const [x, z] = enTunel(i * .32, s); ramo(x, 2.38 + (i % 2) * .05, z, .3, n); }
+  }
+}
 for (const l of [-1, 1]) for (let i = 0; i < 6; i++) ramo(1.5 + l * (1.9 + Math.sin(i / 2) * .25), .3 + i * .4, 10.7, .32, 22);
 const petalo = new THREE.IcosahedronGeometry(1, 0), blanco = mat('#fff');
 repetidos(petalo, flores, blanco); repetidos(petalo, hojas, blanco);
 
 /* ---------- Lounge ---------- */
-const ALTAS = [[-6.6, -5.3], [-9.3, -5.3], [-7.4, -7.4], [-9.8, -7.8], [-6.4, -9.7], [-8.8, -10]], LARGAS = [[-9.6, -12.3], [-5.5, -11.4]];
+const ALTAS = [[-6.6, -5.3], [-9.3, -5.3], [-7.4, -7.4], [-9.8, -7.8], [-6.4, -9.7], [-8.8, -10]], LARGAS = [[-9.6, -11.9], [-6.45, -11.55]];
 const bancos = [], lounge = [];
 for (const [x, z] of ALTAS) {
   lounge.push(cil(.42, .42, .05, x, .76, z, '#2b2730', 20), cil(.035, .035, 1, x, .25, z, ORO, 8), cil(.25, .28, .03, x, -.28, z, ORO));
@@ -248,13 +282,27 @@ for (let i = 0; i < 13; i++) plantas.push({ x: -13 + i * .8, y: .2, z: 10.8 + az
 for (let i = 0; i < 9; i++) plantas.push({ x: -13.2, y: .2, z: 1 + i * .9, r: azar() * 6, s: .35 + azar() * .3 });
 for (let i = 0; i < 9; i++) plantas.push({ x: 9.9, y: .25, z: -12.8 + i * .8, r: azar() * 6, s: .3 + azar() * .15 });
 for (let i = 0; i < 6; i++) plantas.push({ x: 7 + i * .8, z: -15.3, r: azar() * 6, s: .5 + azar() * .3 });
-plantas.push({ x: -5, y: -.1, z: -6.4, s: .6 }, { x: -5, y: -.1, z: -8, r: 2, s: .5 }, { x: 11.7, z: -5.6, s: .5 }, { x: 8.4, z: 10.6, s: .6 });
+plantas.push({ x: 11.7, z: -5.6, s: .5 }, { x: 8.4, z: 10.6, s: .6 });
 repetidos(palma, plantas);
 const ramas = [cil(.07, .13, 1.6, -12.6, .8, -2.3, '#a08c76', 7)];
 for (let i = 0; i < 9; i++) ramas.push(pinta(new THREE.CylinderGeometry(.015, .05, 1.5, 5).translate(0, .75, 0).rotateX(.5 + (i % 3) * .25).rotateY(i * .7).translate(-12.6, 1.3 + (i % 3) * .15, -2.3), '#a08c76'));
-ramas.push(cil(.06, .08, 2.6, -5, 1.1, -7.2, '#6d5140', 7));
+const HIGUERAS = [[-4.95, -6.6, 3.3], [-4.95, -11.1, 3.9]];
+for (const [x, z, h] of HIGUERAS) ramas.push(cil(.05, .08, h, x, h / 2 - .1, z, '#6d5140', 7));
 malla(ramas);
-repetidos(new THREE.IcosahedronGeometry(1, 0), Array.from({ length: 34 }, (_, i) => ({ x: -5 + (azar() - .5) * 1.1, y: 1 + i * .07, z: -7.2 + (azar() - .5) * 1.1, s: .16 + azar() * .12, c: i % 2 ? '#3f6b41' : '#558352' })), blanco);
+// hoja ancha, para las higueras y las matas de las jardineras
+const hoja = new THREE.SphereGeometry(1, 6, 4).scale(.8, .09, 1).translate(0, 0, 1).rotateX(.3), verdes = [], VERDES = ['#2f5b35', '#3f7142', '#558352', '#6f9a4f'];
+for (const caida of [-.75, .15, 1.05]) repetidos(new THREE.SphereGeometry(1, 7, 4).scale(.72, .08, 1).translate(0, 0, 1).rotateX(caida), HIGUERAS.flatMap(([x, z, h]) => Array.from({ length: 34 }, () => {
+  const k = azar(), v = .12 + .22 * Math.abs(Math.sin(k * 6 + z));
+  return { x: x + (azar() - .5) * v * 2, y: .8 + k * (h - .7), z: z + (azar() - .5) * v * 2, r: azar() * 6.3, s: .17 + azar() * .11, c: VERDES[azar() * 3 | 0] };
+})), blanco);
+for (const [x, z, a, l] of JARDIN) {
+  const n = a * l * 11 | 0, alto = x < -12 ? .3 : 0;
+  for (let i = 0; i < n; i++) {
+    const px = x + (azar() - .5) * (a - .3), pz = z + (azar() - .5) * (l - .3), t = .3 + azar() * .55, flor = azar() < .13; // bromelias naranjas al pie
+    for (let q = 0; q < 7; q++) verdes.push({ x: px, y: alto - .05 + (flor ? .05 : t * q / 7), z: pz, r: q * 2.4 + i, s: flor ? .11 : .11 + azar() * .08, c: flor ? '#d9653f' : VERDES[(i + q) % 4] });
+  }
+}
+repetidos(hoja, verdes, blanco);
 
 /* ---------- Invitados sentados ---------- */
 const figura = mergeGeometries([cil(.1, .17, .5, 0, .75, 0, '#ffffff', 10), pinta(new THREE.SphereGeometry(.12, 12, 8).translate(0, 1.13, 0), '#ffffff')]);
@@ -302,8 +350,10 @@ halo.position.y = .03; halo.visible = false; escena.add(halo);
 
 /* ---------- Caminos: rejilla de medio metro ---------- */
 const X0 = -14, Z0 = -16, NX = 67, NZ = 56;
-const OBST = [...COLUMNAS.map(([x, z]) => [x, z, .2, .2]), [9.6, -.3, .85, .85], [2.8, -14.8, 3.5, .9], [-12.2, -8.9, .5, 3.3], [-6, -13.1, .85, .4], [-5, -7.2, .5, 1.2], [9.9, -9.6, .2, 3.5],
-  [-8.1, 10.8, 5.3, .4], [-13.2, 4.6, .4, 4], [1.5, 10.9, 2.4, .3], [-2, 10.9, .6, .3], [5, 10.9, .6, .3], [10.8, 8.2, .3, .3], [13.2, 5.8, .3, .3], [-12.6, -2.3, .2, .2],
+const OBST = [...COLUMNAS.map(([x, z]) => [x, z, .2, .2]), [9.6, -.3, .85, .85], [2.8, -14.8, 3.5, .9], [-12.2, -8.9, .5, 3.3], [-6, -13.1, .85, .4], ...JARDIN.map(([x, z, a, l]) => [x, z, a / 2, l / 2]), [9.9, -9.6, .2, 3.5],
+  [-8.1, 10.8, 5.3, .4], [-13.2, 4.6, .4, 4], [1.5, 10.9, 2.4, .3], [-2, 10.9, .6, .3], [5, 10.9, .6, .3], [-12.6, -2.3, .2, .2],
+  ...[-1, 1].flatMap(l => Array.from({ length: 12 }, (_, i) => [...enTunel(l * (TUNEL.medio + .05), i * .39), .16, .16])), // lados del túnel
+  ...Array.from({ length: 11 }, (_, i) => [15.9 + i * .3, 8.45 - i * .3, .15, .15]), // muro a la calle
   ...ALTAS.map(([x, z]) => [x, z, .5, .5]), ...LARGAS.map(([x, z]) => [x, z, .4, 1])];
 function libre(x, z, margen, sillas) {
   const dentro = x > -13.3 && x < 9.1 && z > -15.5 && z < 11, pasillo = x >= 9 && x < 12 && z > -15.5 && z < .4, patio = x >= 9 && x < 18.7 && z > 1 && z < 11;
@@ -352,8 +402,8 @@ const teclas = new Set(), palanca = { x: 0, y: 0 };
 const estrecha = () => innerWidth <= 760;
 function vistaGeneral() {
   const vertical = innerWidth / innerHeight < .9;
-  const d = Math.min(82, 13.4 / (.466 * innerWidth / innerHeight));
-  return vertical ? { p: new THREE.Vector3(.2, d * .92, -1 + d * .39), t: new THREE.Vector3(.2, 0, -1) } : { p: new THREE.Vector3(7, 23, 23), t: new THREE.Vector3(1.6, 0, -2.4) };
+  const d = Math.min(82, 15.7 / (.466 * innerWidth / innerHeight));
+  return vertical ? { p: new THREE.Vector3(1.9, d * .92, -1 + d * .39), t: new THREE.Vector3(1.9, 0, -1) } : { p: new THREE.Vector3(7.6, 24.5, 25.5), t: new THREE.Vector3(2.2, 0, -.9) };
 }
 function vuela(p, t, seg = 1.1) {
   if (QUIETO) { camara.position.copy(p); orbita.target.copy(t); orbita.update(); return pide(); }
@@ -544,7 +594,7 @@ addEventListener('resize', medida);
 /* ---------- Arranque ---------- */
 renderer.shadowMap.autoUpdate = false;
 await Promise.race([Promise.all([document.fonts.load('700 62px "Nunito Sans"'), document.fonts.load('600 74px "Cormorant Garamond"')]).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
-letrero('Pista', 2.8, -8.6, 2.8); letrero('Escenario', 2.8, -12.6, 2.8); letrero('Entrada', 14.6, 8.6, 2.6, -.27); letrero('Jardín', -8, 9.4, 2.4);
+letrero('Pista', 2.8, -8.6, 2.8); letrero('Escenario', 2.8, -12.6, 2.8); letrero('Entrada', 17.2, 10.4, 2.6, -.27); letrero('Jardín', -8, 9.4, 2.4);
 numeros(); sienta(); medida();
 const v0 = vistaGeneral(); camara.position.copy(v0.p); orbita.target.copy(v0.t); cambiaModo('aerea', false);
 const pedida = +new URLSearchParams(location.search).get('mesa');

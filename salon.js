@@ -22,7 +22,7 @@ export const MESAS = [
   { n: 18, x: -11.4, z: 6.5, mantel: 'claro', silla: 'cuerda', centro: 'alto', visto: true },
 ];
 export const LUGARES = 12;
-export const ENTRADA = { x: 14.4, z: 9.4 };
+export const ENTRADA = { x: 15.8, z: 10.8 };
 
 // Invitados inventados, solo para la prueba.
 const N = ['Lucía','Mateo','Renata','Emilio','Valeria','Tomás','Camila','Bruno','Elena','Iker','Paula','Hugo','Marina','Saúl','Irene','Óscar','Julia','Darío','Noemí','Raúl'];
