@@ -1,27 +1,28 @@
-// Datos editables del salón. Medidas en metros; x: oeste(-)/este(+), z: norte(-)/sur(+).
+// Datos editables del salón. Medidas en metros; x: oeste(-)/este(+), z: escenario(-)/jardín(+).
+// Posiciones calculadas a partir del recorrido de la cámara (error estimado: medio metro).
 // visto:true = el número se leyó en el video. Los demás se dedujeron por el orden del recorrido.
 export const MESAS = [
-  { n: 1,  x: -2,    z: 6,    mantel: 'claro', silla: 'madera',  centro: 'alto' },
-  { n: 2,  x: -2,    z: 2,    mantel: 'verde', silla: 'cuerda',  centro: 'arreglo' },
-  { n: 3,  x: -2,    z: -2,   mantel: 'claro', silla: 'madera',  centro: 'bajo', visto: true },
-  { n: 4,  x: -2,    z: -6,   mantel: 'verde', silla: 'riel',    centro: 'arreglo' },
-  { n: 5,  x: -2,    z: -10,  mantel: 'claro', silla: 'madera',  centro: 'alto' },
-  { n: 6,  x: 10,    z: -5.6, mantel: 'verde', silla: 'riel',    centro: 'arreglo' },
-  { n: 7,  x: 11,    z: -1,   mantel: 'claro', silla: 'madera',  centro: 'alto' },
-  { n: 8,  x: 11,    z: 3.5,  mantel: 'verde', silla: 'riel',    centro: 'arreglo' },
-  { n: 9,  x: 10,    z: 8,    mantel: 'claro', silla: 'cuerda',  centro: 'alto' },
-  { n: 10, x: -10.8, z: -2.2, mantel: 'claro', silla: 'madera',  centro: 'bajo', visto: true },
-  { n: 11, x: -6.4,  z: 0,    mantel: 'verde', silla: 'redonda', centro: 'arreglo', visto: true },
-  { n: 12, x: -15,   z: 0.8,  mantel: 'claro', silla: 'madera',  centro: 'alto' },
-  { n: 13, x: -2,    z: 10,   mantel: 'verde', silla: 'cuerda',  centro: 'arreglo' },
-  { n: 14, x: -6.4,  z: 4.3,  mantel: 'claro', silla: 'madera',  centro: 'bajo', visto: true },
-  { n: 15, x: -10.8, z: 4,    mantel: 'verde', silla: 'madera',  centro: 'arreglo', visto: true },
-  { n: 16, x: -6.4,  z: 8.6,  mantel: 'claro', silla: 'madera',  centro: 'bajo', visto: true },
-  { n: 17, x: -10.8, z: 8.6,  mantel: 'verde', silla: 'madera',  centro: 'arreglo', visto: true },
-  { n: 18, x: -15,   z: 7,    mantel: 'claro', silla: 'cuerda',  centro: 'alto', visto: true },
+  { n: 1, x: -2.2, z: -11.2, mantel: 'claro', silla: 'madera', centro: 'alto', visto: true },
+  { n: 2, x: -1.6, z: -8.2, mantel: 'verde', silla: 'riel', centro: 'arreglo' },
+  { n: 3, x: -0.9, z: -5, mantel: 'claro', silla: 'madera', centro: 'bajo', visto: true },
+  { n: 4, x: -2.2, z: -2, mantel: 'verde', silla: 'cuerda', centro: 'arreglo' },
+  { n: 5, x: -1.9, z: 1.2, mantel: 'claro', silla: 'madera', centro: 'alto' },
+  { n: 6, x: 8, z: -12.5, mantel: 'verde', silla: 'riel', centro: 'arreglo' },
+  { n: 7, x: 7.2, z: -8, mantel: 'claro', silla: 'madera', centro: 'alto' },
+  { n: 8, x: 7, z: -4.9, mantel: 'verde', silla: 'riel', centro: 'arreglo' },
+  { n: 9, x: 5.8, z: -0.9, mantel: 'claro', silla: 'cuerda', centro: 'alto' },
+  { n: 10, x: -6.8, z: -1.8, mantel: 'claro', silla: 'madera', centro: 'bajo', visto: true },
+  { n: 11, x: -5.1, z: 1.1, mantel: 'verde', silla: 'redonda', centro: 'arreglo', visto: true },
+  { n: 12, x: -9.7, z: -0.7, mantel: 'claro', silla: 'madera', centro: 'alto' },
+  { n: 13, x: -2.3, z: 4.3, mantel: 'verde', silla: 'cuerda', centro: 'arreglo' },
+  { n: 14, x: -6.1, z: 4, mantel: 'claro', silla: 'madera', centro: 'bajo', visto: true },
+  { n: 15, x: -10.3, z: 2.4, mantel: 'verde', silla: 'madera', centro: 'arreglo', visto: true },
+  { n: 16, x: -3.8, z: 7.3, mantel: 'claro', silla: 'madera', centro: 'bajo', visto: true },
+  { n: 17, x: -7.4, z: 7.3, mantel: 'verde', silla: 'madera', centro: 'arreglo', visto: true },
+  { n: 18, x: -11.4, z: 6.5, mantel: 'claro', silla: 'cuerda', centro: 'alto', visto: true },
 ];
 export const LUGARES = 12;
-export const ENTRADA = { x: 6, z: 19 };
+export const ENTRADA = { x: 14.4, z: 9.4 };
 
 // Invitados inventados, solo para la prueba.
 const N = ['Lucía','Mateo','Renata','Emilio','Valeria','Tomás','Camila','Bruno','Elena','Iker','Paula','Hugo','Marina','Saúl','Irene','Óscar','Julia','Darío','Noemí','Raúl'];
